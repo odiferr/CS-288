@@ -55,17 +55,36 @@ async function withBuildDir(fn) {
   try { return await fn(dir); } finally { fsp.rm(dir, { recursive: true, force: true }).catch(() => {}); }
 }
 
-/** compile main.c in the sandbox; resolves {ok, stderr, ms} (stderr has warnings and errors, file named main.c) */
-async function compileProgram(dir, code, { flags = '', runner = 'native', sanitize = false } = {}) {
+/**
+ * Does AddressSanitizer actually work INSIDE the sandbox on this machine? (checked once, then cached)
+ * It reserves a huge block of virtual address space at a fixed address, which some kernels refuse (notably Raspberry Pi
+ * kernels with a smaller address space: "CHECK failed: sanitizer_allocator_primary64.h"). CS288_NO_ASAN=1 forces "no".
+ */
+let asanProbe = null;
+const asanWorks = () => (asanProbe ||= (process.env.CS288_NO_ASAN ? Promise.resolve(false) : withBuildDir(async (dir) => {
+  const c = await compileProgram(dir, 'int main(void){return 0;}\n', { flags: '-fsanitize=address', probe: true });
+  if (!c.ok) return false;
+  const r = await runProgram(dir, 'native', { sanitized: true, timeoutMs: 8000 });
+  return r.exitCode === 0 && !r.timedOut;
+}).catch(() => false)));
+
+/** compile main.c in the sandbox; resolves {ok, stderr, ms, degraded} (degraded: address/leak sanitizers were dropped because they cannot run here) */
+async function compileProgram(dir, code, { flags = '', runner = 'native', sanitize = false, probe = false } = {}) {
   const rn = parseRunner(runner);
   const fl = cleanFlags(flags);
-  const libs = fl.filter((f) => /^-l/.test(f)), other = fl.filter((f) => !/^-l/.test(f));
+  const libs = fl.filter((f) => /^-l/.test(f));
+  let other = fl.filter((f) => !/^-l/.test(f));
   const tsan = other.some((f) => /fsanitize=.*thread/.test(f));
   if (sanitize && rn.type === 'native' && !other.some((f) => /fsanitize/.test(f))) other.push('-fsanitize=address,undefined', '-fno-sanitize-recover=undefined');
+  let degraded = false;
+  if (!probe && other.some((f) => /^-fsanitize=.*(address|leak)/.test(f)) && !(await asanWorks())) {
+    degraded = true;      // keep UBSan, drop what needs the big address-space reservation
+    other = other.map((f) => (/^-fsanitize=/.test(f) ? '-fsanitize=' + f.slice(11).split(',').filter((x) => x !== 'address' && x !== 'leak').join(',') : f)).filter((f) => f !== '-fsanitize=');
+  }
   const cc = rn.type === 'mpi' ? 'mpicc' : 'gcc';
   const argv = ['bash', '-c', 'cd /home/student && exec "$@"', 'cc', cc, '-std=gnu11', '-O0', '-g', '-Wall', '-Wextra', '-Wno-unused-parameter', ...other, 'main.c', '-o', 'build/prog', '-lm', ...libs];
   const r = await runInSandbox({ argv, home: { 'main.c': String(code) }, shared: { dir, rw: true }, timeoutMs: 25000 });
-  return { ok: r.exitCode === 0 && !r.timedOut, stderr: (r.stderr + (r.timedOut ? '\ncompiler timed out' : '')).trim(), ms: r.ms, tsan };
+  return { ok: r.exitCode === 0 && !r.timedOut, stderr: (r.stderr + (r.timedOut ? '\ncompiler timed out' : '')).trim(), ms: r.ms, tsan, degraded };
 }
 
 /** run the compiled program once. opts: {args, stdin, fixture, timeoutMs, snapshot, check, vmem} */
@@ -128,7 +147,7 @@ async function gradeCProg(ch, code) {
       const needFiles = (c.files || []).length > 0;
       const r = await runProgram(dir, spec.runner, {
         args: c.args, stdin: c.stdin, fixture: c.fixture || spec.fixture, snapshot: needFiles, check: ch.check, locale: c.locale || spec.locale,
-        timeoutMs: (c.timeout || Number(spec.timeout) || defaultTimeout(parseRunner(spec.runner))) * 1000, sanitized: sanitize,
+        timeoutMs: (c.timeout || Number(spec.timeout) || defaultTimeout(parseRunner(spec.runner))) * 1000, sanitized: sanitize && !comp.degraded,
       });
       const so = stdoutCheck(c, r.stdout);
       const fc = r.files ? filesCheck(c, r.files) : [];
@@ -160,14 +179,15 @@ async function runCProgOnce(data) {
     const rn = parseRunner(data.runner);
     const sanitize = data.sanitize !== false && rn.type === 'native' && String(data.sanitize) !== 'false';
     const comp = await compileProgram(dir, data.code, { flags: data.flags, runner: data.runner, sanitize });
-    if (!comp.ok) return { compile: { ok: false, stderr: comp.stderr, ms: comp.ms }, run: null, sanitized: sanitize, kind: 'c-prog' };
-    const r = await runProgram(dir, data.runner, { args: data.args, stdin: data.stdin, fixture: data.fixture, timeoutMs: Math.min(Number(data.timeoutMs) || 8000, 20000), sanitized: sanitize });
+    const used = sanitize && !comp.degraded;      // false when AddressSanitizer cannot run on this machine
+    if (!comp.ok) return { compile: { ok: false, stderr: comp.stderr, ms: comp.ms }, run: null, sanitized: used, kind: 'c-prog' };
+    const r = await runProgram(dir, data.runner, { args: data.args, stdin: data.stdin, fixture: data.fixture, timeoutMs: Math.min(Number(data.timeoutMs) || 8000, 20000), sanitized: used });
     return {
       compile: { ok: true, stderr: comp.stderr, ms: comp.ms },
       run: { exitCode: r.exitCode, signal: r.signal, stdout: r.stdout, stderr: r.stderr, timedOut: r.timedOut, truncated: r.truncated, ms: r.ms },
-      sanitized: sanitize, kind: 'c-prog',
+      sanitized: used, kind: 'c-prog',
     };
   });
 }
 
-module.exports = { gradeCProg, runCProgOnce, compileProgram, runProgram, withBuildDir, cleanFlags, parseRunner, checkSource, PROG };
+module.exports = { asanWorks, gradeCProg, runCProgOnce, compileProgram, runProgram, withBuildDir, cleanFlags, parseRunner, checkSource, PROG };

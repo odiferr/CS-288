@@ -14,7 +14,7 @@ const { runC, sanitizersAvailable, compilerVersion } = require('./lib/runner');
 const { loadContent } = require('./lib/content');
 const { runInSandbox, capabilities, describeFixture } = require('./lib/sandbox');
 const { gradeExercise, splitArgs, scriptArgv, seededCommand } = require('./lib/grader');
-const { runCProgOnce } = require('./lib/cprog');
+const { runCProgOnce, asanWorks } = require('./lib/cprog');
 const { runGdb } = require('./lib/gdb');
 
 const PUBLIC = path.join(__dirname, 'public');
@@ -113,7 +113,7 @@ const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
 
     if (url.pathname === '/api/health') {
-      return send(res, 200, { ok: true, compiler: await compilerVersion(), sanitizers: await sanitizersAvailable(), ...(await capabilities()) });
+      return send(res, 200, { ok: true, compiler: await compilerVersion(), sanitizers: (await sanitizersAvailable()) && (await asanWorks()), ...(await capabilities()) });
     }
     if (url.pathname === '/api/content' && req.method === 'GET') {
       try { cache = null; return send(res, 200, content()); } catch (e) { return send(res, 500, { error: String(e.message || e) }); }
@@ -189,7 +189,7 @@ async function listen(port, tries = 10) {
   server.listen(port, bind, async () => {
     const caps = await capabilities();
     console.log(`\n  CS288 course is running  ->  http://${exposed ? bind : 'localhost'}:${port}${exposed ? `   (hosts allowed: ${ALLOWED.join(', ')}; password ${PASSWORD ? 'on' : 'OFF'})` : ''}`);
-    console.log(`  compiler: ${(await compilerVersion()) || 'NOT FOUND (install gcc)'}   sanitizers: ${(await sanitizersAvailable()) ? 'on' : 'unavailable'}`);
+    console.log(`  compiler: ${(await compilerVersion()) || 'NOT FOUND (install gcc)'}   sanitizers: ${(await sanitizersAvailable()) && (await asanWorks()) ? 'on' : 'unavailable on this kernel (C runs without AddressSanitizer)'}`);
     console.log(`  sandbox: ${caps.sandbox ? 'bubblewrap OK' : 'UNAVAILABLE (bash/shell exercises disabled; install bubblewrap)'}   gdb: ${caps.gdb}   mpi: ${caps.mpi}   valgrind: ${caps.valgrind}   locale: ${caps.locale}\n`);
   });
 }

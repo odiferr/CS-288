@@ -82,7 +82,7 @@ echo "Usage: $0 file"; exit 2`;
   t('bash: $0 is the friendly name "solution.sh" (no sandbox path leaks)', g.ok, JSON.stringify(g.cases.map((c) => c.got)));
 
   // ---- c-prog: compile in the sandbox, run cases, runners, check scripts, binary files
-  const { gradeCProg, runCProgOnce, parseRunner, cleanFlags, checkSource } = require('../lib/cprog');
+  const { gradeCProg, runCProgOnce, parseRunner, cleanFlags, checkSource, asanWorks } = require('../lib/cprog');
   const { runGdb, cleanCommands } = require('../lib/gdb');
   const { checkAnswer, checkPart, norm } = await import('../public/js/answers.js');
   const prog = (spec, cs) => ({ kind: 'c-prog', spec: parseKV(spec), cases: parseCases(cs), check: parseKV(spec).check || '' });   // same as lib/content.js
@@ -125,9 +125,24 @@ echo "Usage: $0 file"; exit 2`;
     t('c-prog: valgrind runner passes a clean program', g.ok, JSON.stringify(g.cases[0]));
   }
   const once = await runCProgOnce({ code: SUM, args: ['4', '5'], sanitize: true });
-  t('try-it: runCProgOnce returns the runC shape (sanitized)', once.compile.ok && once.run.stdout.trim() === 'sum=9' && once.sanitized === true, JSON.stringify(once));
+  t('try-it: runCProgOnce returns the runC shape (sanitized)', once.compile.ok && once.run.stdout.trim() === 'sum=9' && once.sanitized === (await asanWorks()), JSON.stringify(once));
   const asan = await runCProgOnce({ code: '#include <stdlib.h>\nint main(void) { int *p = malloc(4); free(p); return *p; }', sanitize: true });
-  t('try-it: AddressSanitizer works inside the sandbox', /heap-use-after-free/.test(asan.run.stderr), asan.run.stderr.slice(0, 200));
+  const asanOk = await asanWorks();
+  t(asanOk ? 'try-it: AddressSanitizer works inside the sandbox' : 'try-it: this kernel cannot host AddressSanitizer, so C runs degrade cleanly (no ASan crash, sanitized=false)',
+    asanOk ? /heap-use-after-free/.test(asan.run.stderr) : (asan.compile.ok && asan.sanitized === false && !/AddressSanitizer/.test(asan.run.stderr)), asan.run && asan.run.stderr.slice(0, 200));
+  {
+    // force the "no ASan here" situation (as on some Raspberry Pi kernels) and check the fallback end to end
+    const { execFileSync } = require('node:child_process');
+    const out = execFileSync(process.execPath, ['-e', `
+      const { runCProgOnce, asanWorks } = require('./lib/cprog');
+      (async () => {
+        const a = await runCProgOnce({ code: '#include <stdio.h>\\nint main(void){puts("ok");return 0;}', sanitize: true });
+        const b = await runCProgOnce({ code: '#include <stdio.h>\\nint main(void){puts("ok");return 0;}', flags: '-fsanitize=address,undefined' });
+        console.log(JSON.stringify({ works: await asanWorks(), a: [a.compile.ok, a.sanitized, a.run.stdout.trim()], b: [b.compile.ok, b.sanitized, b.run.stdout.trim()] }));
+      })();`], { cwd: path.join(__dirname, '..'), env: { ...process.env, CS288_NO_ASAN: '1' }, encoding: 'utf8' });
+    const o = JSON.parse(out.trim().split('\n').pop());
+    t('c-prog: with AddressSanitizer unavailable, default and explicit -fsanitize runs still compile and run (sanitized=false)', o.works === false && o.a.join() === 'true,false,ok' && o.b.join() === 'true,false,ok', out);
+  }
   t('flags: whitelist accepts -pthread -lm, refuses -o and @file', (() => { try { cleanFlags('-pthread -lm'); } catch { return false; } for (const bad of ['-o/etc/x', '@/etc/passwd', '-Wl,-rpath,/', '--sysroot=/']) { try { cleanFlags(bad); return false; } catch { /* expected */ } } return true; })());
   t('runner: parses native, mpi:N (capped at 8), valgrind and rejects the rest', parseRunner('mpi:4').np === 4 && parseRunner('mpi:99').np === 8 && parseRunner('valgrind').type === 'valgrind' && (() => { try { parseRunner('sh'); return false; } catch { return true; } })());
   t('source rules: forbid/require see calls, not comments', checkSource('int main(){ qsort(0,0,0,0); }', { forbid: 'qsort' }).length === 1 && checkSource('// qsort(\nint main(){}', { forbid: 'qsort' }).length === 0 && checkSource('int main(){}', { require: 'fread' }).length === 1);
