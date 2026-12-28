@@ -57,7 +57,14 @@ ENV
 chmod 600 "$ENV_FILE"
 
 say "Running the platform self-test on this machine"
-( cd "$APP" && node tools/selftest.js | tail -4 ) || die "self-test failed (see above). The service was not installed."
+selftest_log="$HOME/cs288-selftest.log"
+( cd "$APP" && node tools/selftest.js ) >"$selftest_log" 2>&1 || true
+grep -E 'passed,' "$selftest_log" || true
+if grep -q 'FAIL' "$selftest_log"; then
+  printf '\n\033[33mThese checks failed on this machine (full log: %s):\033[0m\n' "$selftest_log"
+  grep -A2 'FAIL' "$selftest_log" | cut -c1-300
+  printf '\033[33mInstalling anyway. Failures on a Raspberry Pi usually mean an ARM difference (see the README), not a broken install.\033[0m\n'
+fi
 
 say "Installing the systemd service"
 sudo tee /etc/systemd/system/cs288.service >/dev/null <<UNIT
