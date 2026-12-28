@@ -1,0 +1,5 @@
+{
+  "title": "Fruit tally",
+  "summary": "Count repeated names after sorting.",
+  "cmd": "printf '%s\\n' pear fig pear | sort | uniq -c"
+}

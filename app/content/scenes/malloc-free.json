@@ -1,0 +1,60 @@
+{
+  "title": "One owned allocation",
+  "summary": "Clear the owner after release.",
+  "regions": [
+    "stack",
+    "heap",
+    "data"
+  ],
+  "code": [
+    "int *p=malloc(sizeof *p);",
+    "*p=86;",
+    "free(p);",
+    "p=NULL;"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "set": {
+        "p": "0x5000"
+      },
+      "note": "Assume allocation succeeds.",
+      "arrows": [
+        [
+          "p",
+          "heap:p"
+        ]
+      ],
+      "alloc": {
+        "p": {
+          "region": "heap",
+          "size": 4,
+          "addr": "0x5000"
+        }
+      }
+    },
+    {
+      "line": 2,
+      "set": {
+        "heap:p": 86
+      },
+      "note": "Initialize the object."
+    },
+    {
+      "line": 3,
+      "set": {
+        "p": "indeterminate",
+        "heap:p": "freed"
+      },
+      "note": "Storage is released.",
+      "arrows": []
+    },
+    {
+      "line": 4,
+      "set": {
+        "p": "NULL"
+      },
+      "note": "Clear the owner after release."
+    }
+  ]
+}

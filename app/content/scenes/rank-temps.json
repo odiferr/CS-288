@@ -1,0 +1,10 @@
+{
+  "title": "Weather stations",
+  "summary": "Aggregate signed temperature readings.",
+  "data": [
+    -3,
+    8,
+    2,
+    -1
+  ]
+}

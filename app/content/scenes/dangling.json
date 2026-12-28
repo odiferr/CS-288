@@ -1,0 +1,63 @@
+{
+  "title": "An expired alias",
+  "summary": "Neither pointer can be dereferenced now.",
+  "regions": [
+    "stack",
+    "heap",
+    "data"
+  ],
+  "code": [
+    "int *p=malloc(sizeof *p);",
+    "int *alias=p;",
+    "free(p);"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "set": {
+        "p": "0x5000"
+      },
+      "note": "Assume allocation succeeds.",
+      "arrows": [
+        [
+          "p",
+          "heap:p"
+        ]
+      ],
+      "alloc": {
+        "p": {
+          "region": "heap",
+          "size": 4,
+          "addr": "0x5000"
+        }
+      }
+    },
+    {
+      "line": 2,
+      "set": {
+        "alias": "0x5000"
+      },
+      "note": "Two paths to one object.",
+      "arrows": [
+        [
+          "alias",
+          "heap:p"
+        ],
+        [
+          "p",
+          "heap:p"
+        ]
+      ]
+    },
+    {
+      "line": 3,
+      "set": {
+        "p": "invalid",
+        "alias": "dangling",
+        "heap:p": "freed"
+      },
+      "note": "Neither pointer can be dereferenced now.",
+      "arrows": []
+    }
+  ]
+}

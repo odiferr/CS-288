@@ -1,0 +1,11 @@
+{
+  "name": "c-quest",
+  "version": "1.0.0",
+  "description": "Gamified C + LeetCode DSA course with live code execution",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "verify": "node tools/verify.js"
+  },
+  "engines": { "node": ">=18" }
+}

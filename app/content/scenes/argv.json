@@ -1,0 +1,58 @@
+{
+  "title": "argv vector",
+  "summary": "Dereference to read one byte.",
+  "regions": [
+    "stack",
+    "heap",
+    "data"
+  ],
+  "code": [
+    "/* argv on entry */",
+    "char *s=argv[0];",
+    "char c=*s;"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "set": {
+        "argv[0]": "0x1040",
+        "argv[1]": "NULL",
+        "string": "./beacon\\0"
+      },
+      "note": "Illustrative single entry and sentinel.",
+      "arrows": [
+        [
+          "argv[0]",
+          "string"
+        ]
+      ],
+      "addresses": {
+        "argv[1]": "0x1008"
+      }
+    },
+    {
+      "line": 2,
+      "set": {
+        "s": "0x1040"
+      },
+      "note": "The first slot points at a string.",
+      "arrows": [
+        [
+          "argv[0]",
+          "string"
+        ],
+        [
+          "s",
+          "string"
+        ]
+      ]
+    },
+    {
+      "line": 3,
+      "set": {
+        "c": "."
+      },
+      "note": "Dereference to read one byte."
+    }
+  ]
+}

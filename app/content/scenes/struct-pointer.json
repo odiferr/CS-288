@@ -1,0 +1,43 @@
+{
+  "title": "Member access",
+  "summary": "Only the second member changes.",
+  "regions": [
+    "stack",
+    "heap",
+    "data"
+  ],
+  "code": [
+    "struct Beacon { int id,lit; } b={31,0};",
+    "struct Beacon *p=&b;",
+    "p->lit=1;"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "set": {
+        "b": "31 | 0"
+      },
+      "note": "A pair of int fields."
+    },
+    {
+      "line": 2,
+      "set": {
+        "p": "0x1000"
+      },
+      "note": "Point at the whole object.",
+      "arrows": [
+        [
+          "p",
+          "b"
+        ]
+      ]
+    },
+    {
+      "line": 3,
+      "set": {
+        "b": "31 | 1"
+      },
+      "note": "Only the second member changes."
+    }
+  ]
+}

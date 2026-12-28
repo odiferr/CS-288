@@ -1,0 +1,185 @@
+{
+  "zones": [
+    {
+      "id": "s1",
+      "group": "cs288",
+      "title": "Stage 1: Linux, Bash & Regex",
+      "tagline": "Weeks 1-4. The command line, shell scripting and pattern matching.",
+      "emoji": "🐧",
+      "color": "#0ea5e9"
+    },
+    {
+      "id": "s2",
+      "group": "cs288",
+      "title": "Stage 2: C Systems & Memory",
+      "tagline": "Weeks 5-8. gdb, binary data, pointers, dynamic arrays, files and sorting.",
+      "emoji": "🧠",
+      "color": "#8b5cf6"
+    },
+    {
+      "id": "s3",
+      "group": "cs288",
+      "title": "Stage 3: Algorithms & Parallelism",
+      "tagline": "Weeks 9-14. Linked lists, A*, threads, MPI and web scraping.",
+      "emoji": "🚀",
+      "color": "#f97316"
+    },
+    {
+      "id": "cap",
+      "group": "cs288",
+      "title": "Capstone: Top 100 Stocks",
+      "tagline": "Scrape, parse, rank and parallelise a real application.",
+      "emoji": "📈",
+      "color": "#22c55e"
+    },
+    {
+      "id": "basics",
+      "title": "Warm-Up Camp",
+      "tagline": "Rebuild the fundamentals: variables, operators, decisions, loops and functions.",
+      "emoji": "🏕️",
+      "color": "#22c55e",
+      "group": "bootcamp"
+    },
+    {
+      "id": "memory",
+      "title": "Memory Mountains",
+      "tagline": "Arrays, pointers, strings, and what happens when you go out of bounds.",
+      "emoji": "⛰️",
+      "color": "#8b5cf6",
+      "group": "bootcamp"
+    },
+    {
+      "id": "heap",
+      "title": "Heap Harbor",
+      "tagline": "Structs, malloc/free and your first real data structure.",
+      "emoji": "⚓",
+      "color": "#0ea5e9",
+      "group": "bootcamp"
+    },
+    {
+      "id": "forge",
+      "title": "The Data Forge",
+      "tagline": "Stacks, queues, hash tables and trees, built from scratch.",
+      "emoji": "🔨",
+      "color": "#f97316",
+      "group": "bootcamp"
+    },
+    {
+      "id": "arena",
+      "title": "Algorithm Arena",
+      "tagline": "Complexity, sorting, searching and the patterns behind 90% of interview problems.",
+      "emoji": "🏟️",
+      "color": "#ec4899",
+      "group": "bootcamp"
+    }
+  ],
+  "patterns": [
+    {
+      "id": "arrays-hashing",
+      "title": "Arrays & Hashing",
+      "emoji": "🧺",
+      "lessons": [
+        "arrays",
+        "hash-tables",
+        "sorting-searching"
+      ]
+    },
+    {
+      "id": "two-pointers",
+      "title": "Two Pointers",
+      "emoji": "👉👈",
+      "lessons": [
+        "two-pointers-windows",
+        "strings"
+      ]
+    },
+    {
+      "id": "sliding-window",
+      "title": "Sliding Window",
+      "emoji": "🪟",
+      "lessons": [
+        "two-pointers-windows"
+      ]
+    },
+    {
+      "id": "stack",
+      "title": "Stack",
+      "emoji": "🥞",
+      "lessons": [
+        "stacks-queues"
+      ]
+    },
+    {
+      "id": "binary-search",
+      "title": "Binary Search",
+      "emoji": "🎯",
+      "lessons": [
+        "sorting-searching"
+      ]
+    },
+    {
+      "id": "linked-list",
+      "title": "Linked List",
+      "emoji": "⛓️",
+      "lessons": [
+        "pointers",
+        "linked-lists"
+      ]
+    },
+    {
+      "id": "trees",
+      "title": "Trees",
+      "emoji": "🌳",
+      "lessons": [
+        "trees-recursion"
+      ]
+    },
+    {
+      "id": "graphs",
+      "title": "Graphs & Grids",
+      "emoji": "🗺️",
+      "lessons": [
+        "graphs-grids"
+      ]
+    },
+    {
+      "id": "dp",
+      "title": "Dynamic Programming",
+      "emoji": "🧩",
+      "lessons": [
+        "dp-intro"
+      ]
+    },
+    {
+      "id": "intervals",
+      "title": "Intervals & Sorting",
+      "emoji": "📏",
+      "lessons": [
+        "sorting-searching",
+        "big-o"
+      ]
+    },
+    {
+      "id": "bits-math",
+      "title": "Bits & Math",
+      "emoji": "🔢",
+      "lessons": [
+        "operators",
+        "bits-math"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "cs288",
+      "title": "CS288 Course",
+      "emoji": "🎓"
+    },
+    {
+      "id": "bootcamp",
+      "title": "Prerequisite: C Bootcamp (22 lessons + the LeetCode Gauntlet)",
+      "emoji": "🏕️",
+      "collapsed": true
+    }
+  ]
+}

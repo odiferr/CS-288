@@ -1,0 +1,72 @@
+{
+  "title": "Add a stop",
+  "summary": "Publish the new head.",
+  "regions": [
+    "stack",
+    "heap",
+    "data"
+  ],
+  "code": [
+    "Node a={7,NULL}, b={3,NULL};",
+    "Node *head=&a;",
+    "b.next=head;",
+    "head=&b;"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "set": {
+        "a": "7 | NULL",
+        "b": "3 | NULL"
+      },
+      "note": "Two local nodes."
+    },
+    {
+      "line": 2,
+      "set": {
+        "head": "0x1000"
+      },
+      "note": "One reachable node.",
+      "arrows": [
+        [
+          "head",
+          "a"
+        ]
+      ]
+    },
+    {
+      "line": 3,
+      "set": {
+        "b": "3 | 0x1000"
+      },
+      "note": "Connect the new stop first.",
+      "arrows": [
+        [
+          "head",
+          "a"
+        ],
+        [
+          "b",
+          "a"
+        ]
+      ]
+    },
+    {
+      "line": 4,
+      "set": {
+        "head": "0x1020"
+      },
+      "note": "Publish the new head.",
+      "arrows": [
+        [
+          "head",
+          "b"
+        ],
+        [
+          "b",
+          "a"
+        ]
+      ]
+    }
+  ]
+}

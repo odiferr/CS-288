@@ -1,0 +1,7 @@
+# private course documents (the syllabus and homework PDFs/text). Never publish these.
+source/
+# local tooling state
+.claude/settings.local.json
+node_modules/
+*.log
+.DS_Store

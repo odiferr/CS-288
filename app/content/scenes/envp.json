@@ -1,0 +1,58 @@
+{
+  "title": "envp vector",
+  "summary": "Dereference to read one byte.",
+  "regions": [
+    "stack",
+    "heap",
+    "data"
+  ],
+  "code": [
+    "/* envp on entry */",
+    "char *s=envp[0];",
+    "char c=*s;"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "set": {
+        "envp[0]": "0x1040",
+        "envp[1]": "NULL",
+        "string": "LIGHT=on\\0"
+      },
+      "note": "Illustrative single entry and sentinel.",
+      "arrows": [
+        [
+          "envp[0]",
+          "string"
+        ]
+      ],
+      "addresses": {
+        "envp[1]": "0x1008"
+      }
+    },
+    {
+      "line": 2,
+      "set": {
+        "s": "0x1040"
+      },
+      "note": "The first slot points at a string.",
+      "arrows": [
+        [
+          "envp[0]",
+          "string"
+        ],
+        [
+          "s",
+          "string"
+        ]
+      ]
+    },
+    {
+      "line": 3,
+      "set": {
+        "c": "L"
+      },
+      "note": "Dereference to read one byte."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "title": "Environment entries",
+  "summary": "Distinguish pointer slots from string bytes.",
+  "regions": [
+    "stack"
+  ],
+  "code": [
+    "/* envp on entry */",
+    "char *s = envp[0];",
+    "char first = *s;",
+    "char *end = envp[2];"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "set": {
+        "envp[0]": "0x3000",
+        "text0": "SHADE=blue\\0",
+        "envp[1]": "0x3020",
+        "text1": "LEVEL=2\\0",
+        "envp[2]": "NULL"
+      },
+      "addresses": {
+        "envp[0]": "0x2000",
+        "text0": "0x3000",
+        "envp[1]": "0x2008",
+        "text1": "0x3020",
+        "envp[2]": "0x2010"
+      },
+      "arrows": [
+        [
+          "envp[0]",
+          "text0"
+        ],
+        [
+          "envp[1]",
+          "text1"
+        ]
+      ],
+      "note": "Each pointer occupies eight bytes in this model."
+    },
+    {
+      "line": 2,
+      "set": {
+        "s": "0x3000"
+      },
+      "arrows": [
+        [
+          "envp[0]",
+          "text0"
+        ],
+        [
+          "envp[1]",
+          "text1"
+        ],
+        [
+          "s",
+          "text0"
+        ]
+      ],
+      "note": "Follow the slot to a complete string."
+    },
+    {
+      "line": 3,
+      "set": {
+        "first": "S"
+      },
+      "note": "Read the first character."
+    },
+    {
+      "line": 4,
+      "set": {
+        "end": "NULL"
+      },
+      "note": "The sentinel is a null pointer. Strings end with a zero byte."
+    }
+  ]
+}

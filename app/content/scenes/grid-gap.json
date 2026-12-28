@@ -1,0 +1,11 @@
+{
+  "title": "A narrow crossing",
+  "summary": "Route through the gap in the wall.",
+  "walls": [
+    3,
+    9,
+    15,
+    27,
+    33
+  ]
+}

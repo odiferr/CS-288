@@ -1,0 +1,10 @@
+{
+  "title": "Equal priorities",
+  "summary": "Watch equal keys retain identity.",
+  "values": [
+    6,
+    2,
+    6,
+    5
+  ]
+}

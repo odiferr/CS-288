@@ -1,0 +1,55 @@
+{
+  "title": "Stride by element",
+  "summary": "Two elements span eight bytes.",
+  "regions": [
+    "stack",
+    "heap",
+    "data"
+  ],
+  "code": [
+    "int a[] = {7,2,6};",
+    "int *p = a;",
+    "p += 2;"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "set": {
+        "a[0]": 7,
+        "a[1]": 2,
+        "a[2]": 6
+      },
+      "note": "Four bytes per int.",
+      "addresses": {
+        "a[1]": "0x1004",
+        "a[2]": "0x1008"
+      }
+    },
+    {
+      "line": 2,
+      "set": {
+        "p": "0x1000"
+      },
+      "note": "Start at index zero.",
+      "arrows": [
+        [
+          "p",
+          "a[0]"
+        ]
+      ]
+    },
+    {
+      "line": 3,
+      "set": {
+        "p": "0x1008"
+      },
+      "note": "Two elements span eight bytes.",
+      "arrows": [
+        [
+          "p",
+          "a[2]"
+        ]
+      ]
+    }
+  ]
+}

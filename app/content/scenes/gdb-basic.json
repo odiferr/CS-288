@@ -1,0 +1,44 @@
+{
+  "title": "Watch the bird count",
+  "summary": "Step over an addition and inspect it in hex.",
+  "code": "int main(void) {\n  int birds = 13;\n  birds += 6;\n  return birds;\n}",
+  "steps": [
+    {
+      "cmd": "start",
+      "output": "Temporary breakpoint 1, main () at birds.c:2\n2\t  int birds = 13;",
+      "note": "Stop at the beginning of main."
+    },
+    {
+      "cmd": "next",
+      "output": "3\t  birds += 6;",
+      "note": "Step over initialization.",
+      "accept": [
+        "n"
+      ]
+    },
+    {
+      "cmd": "print birds",
+      "output": "$1 = 13",
+      "note": "Print birds in decimal.",
+      "accept": [
+        "p birds"
+      ]
+    },
+    {
+      "cmd": "next",
+      "output": "4\t  return birds;",
+      "note": "Step over addition.",
+      "accept": [
+        "n"
+      ]
+    },
+    {
+      "cmd": "print/x birds",
+      "output": "$2 = 0x13",
+      "note": "Print birds in hexadecimal.",
+      "accept": [
+        "p/x birds"
+      ]
+    }
+  ]
+}

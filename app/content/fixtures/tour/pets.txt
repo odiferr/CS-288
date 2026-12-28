@@ -1,0 +1,6 @@
+mia cat 4
+rex dog 7
+luna cat 2
+buddy dog 3
+kiwi bird 1
+tom cat 9

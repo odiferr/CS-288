@@ -1,0 +1,59 @@
+{
+  "title": "Split a writable buffer",
+  "summary": "No tokens remain.",
+  "regions": [
+    "stack",
+    "heap",
+    "data"
+  ],
+  "code": [
+    "char buf[]=\"sea:sky\";",
+    "char *p=strtok(buf,\":\");",
+    "p=strtok(NULL,\":\");",
+    "p=strtok(NULL,\":\");"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "set": {
+        "buf": "sea:sky\\0"
+      },
+      "note": "The array is mutable."
+    },
+    {
+      "line": 2,
+      "set": {
+        "buf": "sea\\0sky\\0",
+        "p": "0x1000"
+      },
+      "note": "The separator becomes a zero byte.",
+      "arrows": [
+        [
+          "p",
+          "buf"
+        ]
+      ]
+    },
+    {
+      "line": 3,
+      "set": {
+        "p": "0x1004"
+      },
+      "note": "Resume four bytes into buf.",
+      "arrows": [
+        [
+          "p",
+          "buf+4"
+        ]
+      ]
+    },
+    {
+      "line": 4,
+      "set": {
+        "p": "NULL"
+      },
+      "note": "No tokens remain.",
+      "arrows": []
+    }
+  ]
+}

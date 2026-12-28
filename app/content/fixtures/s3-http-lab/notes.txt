@@ -1,0 +1,4 @@
+Lab notes
+=========
+The site lives at http://mock.local:8080 and exists only inside the sandbox.
+Try the paths /mock/news, /mock/old, /mock/missing and /mock/stocks/1 .. /mock/stocks/4.

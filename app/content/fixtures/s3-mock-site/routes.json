@@ -1,0 +1,42 @@
+{
+  "/mock/stocks/1": {
+    "file": "stocks1.html",
+    "headers": {
+      "ETag": "\"cb-1\""
+    }
+  },
+  "/mock/stocks/2": {
+    "file": "stocks2.html",
+    "headers": {
+      "ETag": "\"cb-2\""
+    }
+  },
+  "/mock/stocks/3": {
+    "file": "stocks3.html",
+    "headers": {
+      "ETag": "\"cb-3\""
+    }
+  },
+  "/mock/stocks/4": {
+    "file": "stocks4.html",
+    "headers": {
+      "ETag": "\"cb-4\""
+    }
+  },
+  "/mock/news": "news.html",
+  "/mock/detail/X001": "detail.html",
+  "/mock/messy": "messy.html",
+  "/mock/missing": {
+    "file": "missing.html",
+    "status": 404
+  },
+  "/mock/old": {
+    "file": "moved.html",
+    "status": 301,
+    "redirect": "/mock/stocks/1",
+    "headers": {
+      "Location": "/mock/stocks/1"
+    }
+  },
+  "/mock/robots.txt": "robots.txt"
+}

@@ -1,0 +1,6 @@
+{
+  "title": "Trail labels",
+  "summary": "Separate a trail code from its elevation.",
+  "pattern": "^([A-Z]+):([0-9]+)$",
+  "text": "FIR:930\nBAY:23\nfog"
+}

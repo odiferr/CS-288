@@ -1,0 +1,5 @@
+{
+  "title": "Initials",
+  "summary": "Group entries by first letter.",
+  "cmd": "printf '%s\\n' east west elm | cut -c1 | sort | uniq"
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>
+    CS288 widget bench</title
+  ><link rel="stylesheet" href="/css/app.css" />
+  <main style="max-width: 880px; margin: auto; padding: 12px">
+    <h1>Widget bench</h1>
+    <label
+      >Widget
+      <select id="choice"></select
+    ></label>
+    <button class="btn sm" id="theme">Theme</button>
+    <label><input type="checkbox" id="real" /> Course runner</label>
+    <output id="status">Fake API</output>
+    <div id="mount"></div>
+  </main>
+  <script type="module">
+    import { h } from './js/dom.js';
+    import { loadScene, runCode } from './js/api.js';
+    const names = [
+        'perm-calc',
+        'pipeline-stepper',
+        'regex-lab',
+        'bit-inspector',
+        'memory-scene',
+        'array-layout',
+        'gdb-transcript',
+        'tree-walk',
+        'list-visualizer',
+        'astar-stepper',
+        'thread-timeline',
+        'mpi-flow',
+        'radix-stepper',
+        'http-explorer',
+      ],
+      choice = document.querySelector('#choice'),
+      root = document.querySelector('#mount'),
+      status = document.querySelector('#status'),
+      real = document.querySelector('#real');
+    let cleanup = [],
+      listeners = new Set();
+    const api = {
+      theme: () => document.documentElement.dataset.theme,
+      onTheme: (f) => {
+        listeners.add(f);
+        return () => listeners.delete(f);
+      },
+      award: (n, s) => (status.textContent = s + ' +' + n),
+      run: async (opts) => {
+        if (real.checked) return runCode(opts);
+        if (opts.kind === 'shell' && opts.code.startsWith('cat --')) throw Error('Fake API');
+        return {
+          run: {
+            stdout:
+              opts.kind === 'shell'
+                ? ['plum\nfig\nplum\n', 'fig\nplum\nplum\n', 'fig\nplum\n'][
+                    Math.min(2, opts.code.split('|').length - 1)
+                  ]
+                : 'Fake ' + opts.kind + ' output',
+            exitCode: 0,
+            stderr: '',
+          },
+        };
+      },
+    };
+    document.querySelector('#theme').onclick = () => {
+      document.documentElement.dataset.theme = api.theme() === 'dark' ? 'light' : 'dark';
+      listeners.forEach((f) => f(api.theme()));
+    };
+    choice.append(...['selftest', ...names].map((n) => h('option', null, n)));
+    choice.onchange = () => (location.hash = choice.value);
+    async function draw() {
+      cleanup.forEach((f) => f?.());
+      cleanup = [];
+      root.replaceChildren();
+      let [key, q] = location.hash.slice(1).split('?'),
+        all = key === 'selftest';
+      choice.value = key || names[0];
+      status.textContent = real.checked ? 'Course runner' : 'Fake API';
+      for (let name of all ? names : [choice.value]) {
+        if (!names.includes(name)) throw Error('Unknown widget');
+        let el = h('div', { class: 'widget', 'data-widget': name }),
+          p = { name, ...Object.fromEntries(new URLSearchParams(q)) };
+        root.append(el);
+        if (p.scene) p.scene = await loadScene(p.scene);
+        let mod = await import('./js/widgets/' + name + '.js' + (all ? '?test' : ''));
+        cleanup.push(mod.default(el, p, api));
+      }
+      if (all) status.textContent = names.length + ' self-tests passed';
+    }
+    window.onhashchange = draw;
+    real.onchange = draw;
+    draw();
+  </script>
+</html>

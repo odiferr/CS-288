@@ -1,0 +1,50 @@
+{
+  "title": "Persistent count",
+  "summary": "The count survives function return.",
+  "regions": [
+    "stack",
+    "heap",
+    "data"
+  ],
+  "code": [
+    "static int visits;",
+    "int *p=&visits;",
+    "++*p;"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "set": {
+        "visits": 0
+      },
+      "note": "Static storage starts at zero.",
+      "alloc": {
+        "visits": {
+          "region": "data",
+          "size": 4,
+          "addr": "0x8000"
+        }
+      }
+    },
+    {
+      "line": 2,
+      "set": {
+        "p": "0x8000"
+      },
+      "note": "The pointer itself is local.",
+      "arrows": [
+        [
+          "p",
+          "visits"
+        ]
+      ]
+    },
+    {
+      "line": 3,
+      "set": {
+        "visits": 1
+      },
+      "note": "The count survives function return."
+    }
+  ]
+}

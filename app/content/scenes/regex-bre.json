@@ -1,0 +1,7 @@
+{
+  "title": "Repeated syllables",
+  "summary": "Use a backreference to find repetition.",
+  "pattern": "\\(..\\)\\1",
+  "text": "mama\nbaba\nfern",
+  "mode": "BRE"
+}

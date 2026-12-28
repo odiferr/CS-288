@@ -1,0 +1,43 @@
+{
+  "title": "Write through an alias",
+  "summary": "A write through p changes x.",
+  "regions": [
+    "stack",
+    "heap",
+    "data"
+  ],
+  "code": [
+    "int x = 17;",
+    "int *p = &x;",
+    "*p += 4;"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "set": {
+        "x": 17
+      },
+      "note": "x lives at 0x1000."
+    },
+    {
+      "line": 2,
+      "set": {
+        "p": "0x1000"
+      },
+      "note": "p stores an address.",
+      "arrows": [
+        [
+          "p",
+          "x"
+        ]
+      ]
+    },
+    {
+      "line": 3,
+      "set": {
+        "x": 21
+      },
+      "note": "A write through p changes x."
+    }
+  ]
+}

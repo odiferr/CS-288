@@ -1,0 +1,20 @@
+{
+  "title": "Studio archive",
+  "summary": "Compare work lists across levels.",
+  "tree": {
+    "root": [
+      "raw",
+      "mix"
+    ],
+    "raw": [
+      "live",
+      "demo"
+    ],
+    "mix": [
+      "mono"
+    ],
+    "live": [],
+    "demo": [],
+    "mono": []
+  }
+}

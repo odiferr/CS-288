@@ -1,0 +1,5 @@
+{
+  "title": "Color labels",
+  "summary": "Isolate labels and order them.",
+  "cmd": "printf '%s\\n' 2:blue 7:jade | cut -d: -f2 | sort -r"
+}

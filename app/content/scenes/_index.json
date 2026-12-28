@@ -1,0 +1,142 @@
+[
+  {
+    "name": "ptr-basic",
+    "widget": "memory-scene",
+    "title": "Write through an alias"
+  },
+  {
+    "name": "ptr-arithmetic",
+    "widget": "memory-scene",
+    "title": "Stride by element"
+  },
+  {
+    "name": "swap",
+    "widget": "memory-scene",
+    "title": "Trade two readings"
+  },
+  {
+    "name": "ptr-to-ptr",
+    "widget": "memory-scene",
+    "title": "Redirect a pointer"
+  },
+  {
+    "name": "malloc-free",
+    "widget": "memory-scene",
+    "title": "One owned allocation"
+  },
+  {
+    "name": "dangling",
+    "widget": "memory-scene",
+    "title": "An expired alias"
+  },
+  {
+    "name": "struct-pointer",
+    "widget": "memory-scene",
+    "title": "Member access"
+  },
+  {
+    "name": "list-insert",
+    "widget": "memory-scene",
+    "title": "Add a stop"
+  },
+  {
+    "name": "list-reverse",
+    "widget": "memory-scene",
+    "title": "Turn two links around"
+  },
+  {
+    "name": "argv-layout",
+    "widget": "memory-scene",
+    "title": "A quoted argument"
+  },
+  {
+    "name": "envp-layout",
+    "widget": "memory-scene",
+    "title": "Environment entries"
+  },
+  {
+    "name": "strtok",
+    "widget": "memory-scene",
+    "title": "Split a writable buffer"
+  },
+  {
+    "name": "static-data",
+    "widget": "memory-scene",
+    "title": "Persistent count"
+  },
+  {
+    "name": "gdb-basic",
+    "widget": "gdb-transcript",
+    "title": "Watch the bird count"
+  },
+  {
+    "name": "pipe-fruit",
+    "widget": "pipeline-stepper",
+    "title": "Fruit tally"
+  },
+  {
+    "name": "pipe-colors",
+    "widget": "pipeline-stepper",
+    "title": "Color labels"
+  },
+  {
+    "name": "pipe-initials",
+    "widget": "pipeline-stepper",
+    "title": "Initials"
+  },
+  {
+    "name": "regex-tags",
+    "widget": "regex-lab",
+    "title": "Trail labels"
+  },
+  {
+    "name": "regex-bre",
+    "widget": "regex-lab",
+    "title": "Repeated syllables"
+  },
+  {
+    "name": "tree-studio",
+    "widget": "tree-walk",
+    "title": "Studio archive"
+  },
+  {
+    "name": "list-ties",
+    "widget": "list-visualizer",
+    "title": "Equal priorities"
+  },
+  {
+    "name": "list-empty",
+    "widget": "list-visualizer",
+    "title": "Empty queue"
+  },
+  {
+    "name": "grid-gap",
+    "widget": "astar-stepper",
+    "title": "A narrow crossing"
+  },
+  {
+    "name": "grid-sealed",
+    "widget": "astar-stepper",
+    "title": "Blocked exit"
+  },
+  {
+    "name": "rank-temps",
+    "widget": "mpi-flow",
+    "title": "Weather stations"
+  },
+  {
+    "name": "radix-carry",
+    "widget": "radix-stepper",
+    "title": "Cross a byte boundary"
+  },
+  {
+    "name": "argv",
+    "widget": "memory-scene",
+    "title": "argv vector"
+  },
+  {
+    "name": "envp",
+    "widget": "memory-scene",
+    "title": "envp vector"
+  }
+]

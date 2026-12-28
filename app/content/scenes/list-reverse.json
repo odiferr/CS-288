@@ -1,0 +1,169 @@
+{
+  "title": "Turn two links around",
+  "summary": "prev now leads the reversed chain.",
+  "regions": [
+    "stack",
+    "heap",
+    "data"
+  ],
+  "code": [
+    "Node b={8,NULL},a={4,&b};",
+    "Node *prev=NULL,*cur=&a;",
+    "Node *next=cur->next;",
+    "cur->next=prev;",
+    "prev=cur; cur=next;",
+    "next=cur->next;",
+    "cur->next=prev;",
+    "prev=cur; cur=next;"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "set": {
+        "b": "8 | NULL",
+        "a": "4 | 0x1000"
+      },
+      "note": "Start with a then b.",
+      "arrows": [
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "line": 2,
+      "set": {
+        "prev": "NULL",
+        "cur": "0x1020"
+      },
+      "note": "Begin at a.",
+      "arrows": [
+        [
+          "cur",
+          "a"
+        ],
+        [
+          "a",
+          "b"
+        ]
+      ]
+    },
+    {
+      "line": 3,
+      "set": {
+        "next": "0x1000"
+      },
+      "note": "Remember b.",
+      "arrows": [
+        [
+          "cur",
+          "a"
+        ],
+        [
+          "a",
+          "b"
+        ],
+        [
+          "next",
+          "b"
+        ]
+      ]
+    },
+    {
+      "line": 4,
+      "set": {
+        "a": "4 | NULL"
+      },
+      "note": "Cut the first link.",
+      "arrows": [
+        [
+          "cur",
+          "a"
+        ],
+        [
+          "next",
+          "b"
+        ]
+      ]
+    },
+    {
+      "line": 5,
+      "set": {
+        "prev": "0x1020",
+        "cur": "0x1000"
+      },
+      "note": "Advance both cursors.",
+      "arrows": [
+        [
+          "prev",
+          "a"
+        ],
+        [
+          "cur",
+          "b"
+        ],
+        [
+          "next",
+          "b"
+        ]
+      ]
+    },
+    {
+      "line": 6,
+      "set": {
+        "next": "NULL"
+      },
+      "note": "Reached the tail.",
+      "arrows": [
+        [
+          "prev",
+          "a"
+        ],
+        [
+          "cur",
+          "b"
+        ]
+      ]
+    },
+    {
+      "line": 7,
+      "set": {
+        "b": "8 | 0x1020"
+      },
+      "note": "Link b to a.",
+      "arrows": [
+        [
+          "prev",
+          "a"
+        ],
+        [
+          "cur",
+          "b"
+        ],
+        [
+          "b",
+          "a"
+        ]
+      ]
+    },
+    {
+      "line": 8,
+      "set": {
+        "prev": "0x1000",
+        "cur": "NULL"
+      },
+      "note": "prev now leads the reversed chain.",
+      "arrows": [
+        [
+          "prev",
+          "b"
+        ],
+        [
+          "b",
+          "a"
+        ]
+      ]
+    }
+  ]
+}

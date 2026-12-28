@@ -1,0 +1,65 @@
+{
+  "title": "Trade two readings",
+  "summary": "The values traded places.",
+  "regions": [
+    "stack",
+    "heap",
+    "data"
+  ],
+  "code": [
+    "int a=8, b=3;",
+    "int *p=&a, *q=&b;",
+    "int saved=*p;",
+    "*p=*q;",
+    "*q=saved;"
+  ],
+  "steps": [
+    {
+      "line": 1,
+      "set": {
+        "a": 8,
+        "b": 3
+      },
+      "note": "Separate slots."
+    },
+    {
+      "line": 2,
+      "set": {
+        "p": "0x1000",
+        "q": "0x1020"
+      },
+      "note": "Follow both aliases.",
+      "arrows": [
+        [
+          "p",
+          "a"
+        ],
+        [
+          "q",
+          "b"
+        ]
+      ]
+    },
+    {
+      "line": 3,
+      "set": {
+        "saved": 8
+      },
+      "note": "Keep the first reading."
+    },
+    {
+      "line": 4,
+      "set": {
+        "a": 3
+      },
+      "note": "The slots now agree."
+    },
+    {
+      "line": 5,
+      "set": {
+        "b": 8
+      },
+      "note": "The values traded places."
+    }
+  ]
+}
